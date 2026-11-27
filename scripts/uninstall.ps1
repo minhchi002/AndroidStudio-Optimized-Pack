@@ -40,7 +40,7 @@ if (-not $IsSandboxTest) {
         Write-Host '[CANH BAO] Hay DONG Android Studio truoc khi go cai dat!' -ForegroundColor Red
         exit 1
     }
-    Get-Process -Name 'AntigravityVideoOverlay' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+    Get-Process -Name 'AntigravityVideoOverlay', 'HydroVideoOverlay' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 }
 
 $AppDataRoot = if ($IsSandboxTest) { $AppDataOverride } else { $env:APPDATA }
@@ -60,18 +60,22 @@ if (Test-Path $GoogleAppData) {
 
         $themeMarker = Join-Path $backupDir 'installed_theme.txt'
         if (Test-Path $themeMarker) {
-            $pluginRoot = Join-Path $dir.FullName 'plugins\antigravity-custom-theme'
-            if (-not $IsSandboxTest) {
-                $overlayExe = Join-Path $pluginRoot 'bin\AntigravityVideoOverlay.exe'
-                try {
-                    $gpuReg = 'HKCU:\Software\Microsoft\DirectX\UserGpuPreferences'
-                    if (Test-Path $gpuReg) {
-                        Remove-ItemProperty -Path $gpuReg -Name $overlayExe -ErrorAction SilentlyContinue
+            foreach ($folderName in @('hydro-live-theme', 'antigravity-custom-theme')) {
+                $pluginRoot = Join-Path $dir.FullName "plugins\$folderName"
+                if (-not $IsSandboxTest) {
+                    foreach ($exeName in @('HydroVideoOverlay.exe', 'AntigravityVideoOverlay.exe')) {
+                        $overlayExe = Join-Path $pluginRoot "bin\$exeName"
+                        try {
+                            $gpuReg = 'HKCU:\Software\Microsoft\DirectX\UserGpuPreferences'
+                            if (Test-Path $gpuReg) {
+                                Remove-ItemProperty -Path $gpuReg -Name $overlayExe -ErrorAction SilentlyContinue
+                            }
+                        } catch {}
                     }
-                } catch {}
-            }
-            if (Test-Path $pluginRoot) {
-                Remove-Item -Path $pluginRoot -Recurse -Force
+                }
+                if (Test-Path $pluginRoot) {
+                    Remove-Item -Path $pluginRoot -Recurse -Force
+                }
             }
             Remove-Item -Path $themeMarker -Force
         }

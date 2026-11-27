@@ -11,7 +11,7 @@ $ErrorActionPreference = 'Stop'
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $PackageRoot = Split-Path -Parent $ScriptDir
 $ConfigsDir = Join-Path $PackageRoot 'configs'
-$ThemeZip = Join-Path $PackageRoot 'theme\antigravity-custom-theme-v5.1.0.zip'
+$ThemeZip = Join-Path $PackageRoot 'theme\hydro-live-theme-v5.2.0.zip'
 $IsSandboxTest = -not [string]::IsNullOrWhiteSpace($AppDataOverride)
 
 $Utf8NoBom = New-Object System.Text.UTF8Encoding $false
@@ -98,7 +98,7 @@ if (-not $IsSandboxTest) {
         Write-Host '[CANH BAO] Android Studio dang mo! Vui long DONG Android Studio truoc khi cai.' -ForegroundColor Yellow
         exit 1
     }
-    Get-Process -Name 'AntigravityVideoOverlay' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+    Get-Process -Name 'AntigravityVideoOverlay', 'HydroVideoOverlay' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 }
 
 $AppDataRoot = if ($IsSandboxTest) { $AppDataOverride } else { $env:APPDATA }
@@ -125,7 +125,7 @@ Write-Host ''
 
 $InstallTheme = $false
 if (-not $SkipTheme -and (Test-Path $ThemeZip)) {
-    $InstallTheme = Ask-YesNo 'Cai them Antigravity Theme Studio v5.1.0 (giao dien toi + Video GPU 0% CPU)? [Y/n]' $true
+    $InstallTheme = Ask-YesNo 'Cai them Hydro Live Theme v5.2.0 (giao dien toi + Video GPU 0% CPU)? [Y/n]' $true
 }
 
 $ApplyUsbFix = $false
@@ -188,9 +188,13 @@ foreach ($dir in $StudioDirs) {
 
     if ($InstallTheme) {
         $pluginsDir = Join-Path $dir.FullName 'plugins'
-        $pluginRoot = Join-Path $pluginsDir 'antigravity-custom-theme'
+        $legacyPluginRoot = Join-Path $pluginsDir 'antigravity-custom-theme'
+        $pluginRoot = Join-Path $pluginsDir 'hydro-live-theme'
         if (-not (Test-Path $pluginsDir)) {
             New-Item -ItemType Directory -Path $pluginsDir -Force | Out-Null
+        }
+        if (Test-Path $legacyPluginRoot) {
+            Remove-Item -Path $legacyPluginRoot -Recurse -Force
         }
         if (Test-Path $pluginRoot) {
             Remove-Item -Path $pluginRoot -Recurse -Force
@@ -199,7 +203,7 @@ foreach ($dir in $StudioDirs) {
         Write-Utf8NoBom -Path (Join-Path $backupDir 'installed_theme.txt') -Text '1'
 
         if (-not $IsSandboxTest) {
-            $overlayExe = Join-Path $pluginRoot 'bin\AntigravityVideoOverlay.exe'
+            $overlayExe = Join-Path $pluginRoot 'bin\HydroVideoOverlay.exe'
             if (Test-Path $overlayExe) {
                 try {
                     $gpuReg = 'HKCU:\Software\Microsoft\DirectX\UserGpuPreferences'

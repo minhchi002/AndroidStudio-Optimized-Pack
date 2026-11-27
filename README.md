@@ -1,6 +1,6 @@
 # Android Studio Optimized Pack
 
-Bộ cấu hình tối ưu hiệu năng Android Studio trên Windows: giảm mức tiêu thụ RAM, tăng tốc build Gradle, ổn định tính năng chiếu màn hình thiết bị (`Running Devices`) và tùy chọn giao diện nền động GPU (**Antigravity Theme Studio**).
+Bộ cấu hình tối ưu hiệu năng Android Studio trên Windows: giảm mức tiêu thụ RAM, tăng tốc build Gradle, ổn định tính năng chiếu màn hình thiết bị (`Running Devices`) và tùy chọn giao diện nền động GPU (**Hydro Live Theme**).
 
 ## Tải về
 
@@ -18,7 +18,7 @@ Bộ cấu hình tối ưu hiệu năng Android Studio trên Windows: giảm m�
 - **Giảm lag & tiết kiệm RAM:** Bật G1GC thu hồi bộ nhớ định kỳ, `StringDeduplication`, `UseCodeCacheFlushing`, tinh chỉnh luồng Indexer/Scanner và tắt 26 plugin ít dùng *(giữ nguyên Kotlin, Jetpack Compose, Flutter, Dart, Firebase, Git, GitHub, Logcat, Layout Inspector, Emulator)*.
 - **Tăng tốc Gradle toàn cục:** Bật `parallel`, `build cache`, `VFS watch` và giảm thời gian chờ giải phóng Gradle Daemon xuống 2 phút.
 - **Chiếu màn hình thiết bị ổn định (`Running Devices`):** Sử dụng codec mặc định VP8 ổn định khi đóng/mở hoặc đổi kích thước cửa sổ, tự kích hoạt mirroring khi kết nối thiết bị và hỗ trợ tắt **Windows USB Selective Suspend** để hạn chế rớt kết nối ADB.
-- **Giao diện Antigravity Theme Studio v5.1.0 *(Tùy chọn)*:** 4 theme tối (`Furina`, `Gemini-chan`, `WLOP Cosmic`, `Midnight Obsidian`), hỗ trợ video nền Direct3D 11 chạy trên GPU tiết kiệm điện và tự tạm dừng khi không focus.
+- **Giao diện Hydro Live Theme v5.2.0 *(Tùy chọn)*:** 4 bảng màu tối (`Hydro Dark`, `Hydro Violet`, `Hydro Cosmic`, `Hydro Obsidian`), hỗ trợ video nền Direct3D 11 chạy trên GPU tiết kiệm điện và tự tạm dừng khi không focus.
 - **An toàn & dễ hoàn nguyên:** Tự động sao lưu cấu hình gốc trước khi áp dụng và hỗ trợ gỡ cài đặt về nguyên trạng.
 
 ---
@@ -44,7 +44,8 @@ Bộ cấu hình tối ưu hiệu năng Android Studio trên Windows: giảm m�
 2. **Đóng hoàn toàn** Android Studio.
 3. Nhấp đúp chạy **`INSTALL.bat`**.
    - *Nếu Windows SmartScreen hiện cảnh báo tệp lạ, chọn **More info** -> **Run anyway**.*
-4. Chọn `Y` hoặc `n` theo nhu cầu khi được hỏi về **Antigravity Theme Studio** và tắt **USB Selective Suspend**, sau đó mở lại Android Studio.
+4. Chọn `Y` hoặc `n` theo nhu cầu khi được hỏi về **Hydro Live Theme** và tắt **USB Selective Suspend**, sau đó mở lại Android Studio.
+   - *Nếu cài giao diện, mở tùy chỉnh tại **Tools -> Hydro Theme Studio...** hoặc thanh trạng thái góc dưới bên phải.*
 
 ---
 
@@ -70,7 +71,7 @@ AndroidStudio-Optimized-Pack/
 │   ├── install.ps1                # Script cài đặt, tự nhận diện RAM/CPU & sao lưu
 │   └── uninstall.ps1              # Script hoàn nguyên từ bản sao lưu
 └── theme/
-    └── antigravity-custom-theme-v5.1.0.zip
+    └── hydro-live-theme-v5.2.0.zip
 ```
 
 ## Mẹo sử dụng
