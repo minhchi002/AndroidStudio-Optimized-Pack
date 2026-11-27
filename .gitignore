@@ -1,0 +1,6 @@
+*.bak
+*.log
+_test_*/
+Thumbs.db
+.DS_Store
+desktop.ini
