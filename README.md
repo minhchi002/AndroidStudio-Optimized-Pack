@@ -1,66 +1,79 @@
-# Android Studio Optimized Pack (Windows)
+# Android Studio Optimized Pack
 
-Gói cấu hình tối ưu hiệu năng, giảm ngốn RAM, tăng tốc build Gradle, ổn định chiếu màn hình điện thoại (`Running Devices`) và tùy chọn cài giao diện **Antigravity Theme Studio v5.1.0 (Live Video GPU 0% CPU)**.
+Bộ cấu hình tối ưu hiệu năng Android Studio trên Windows: giảm mức tiêu thụ RAM, tăng tốc build Gradle, ổn định tính năng chiếu màn hình thiết bị (`Running Devices`) và tùy chọn giao diện nền động GPU (**Antigravity Theme Studio**).
 
----
+## Tải về
 
-## Tải về nhanh (Download)
-
-- **Tải file ZIP trực tiếp:** bấm **[Tải xuống ZIP (main.zip)](https://github.com/minhchi002/AndroidStudio-Optimized-Pack/archive/refs/heads/main.zip)** *(hoặc bấm nút **`<> Code` -> `Download ZIP`** ở góc trên bên phải)*.
-- **Hoặc clone bằng Git:**
+- **Tải nhanh (ZIP):** [AndroidStudio-Optimized-Pack.zip](https://github.com/minhchi002/AndroidStudio-Optimized-Pack/archive/refs/heads/main.zip) *(hoặc chọn **`<> Code` -> `Download ZIP`**)*
+- **Clone qua Git:**
   ```bash
   git clone https://github.com/minhchi002/AndroidStudio-Optimized-Pack.git
   ```
 
 ---
 
-## 1. Gói này tối ưu những gì?
+## Tính năng chính
 
-- **Tự nhận diện cấu hình máy (`8 GB` / `12–16 GB` / `24+ GB` RAM):**
-  - Tự động chọn mức `-Xmx`, `MaxDirectMemorySize`, `FilePageCache`, số luồng Indexer/Scanner và `Gradle workers` phù hợp với máy của người tải.
-  - Bật G1GC thu hồi RAM định kỳ (`G1PeriodicGCInterval=15000`) + `StringDeduplication` + `UseCodeCacheFlushing` + `-XX:+IgnoreUnrecognizedVMOptions` (tương thích an toàn JDK 17 / 21 / 25).
-  - Tắt `-ea` (`-da`) và giới hạn vùng đệm DirectMemory (`448m`–`512m`) để vừa nhẹ RAM vừa không lỗi tràn DirectMemory khi mirror màn hình.
-- **Tăng tốc Gradle toàn cục (`~/.gradle/gradle.properties`):**
-  - Bật `parallel`, `caching`, `vfs.watch`, giới hạn `MaxMetaspaceSize`, giảm thời gian giữ Daemon rỗi xuống `120s` để trả RAM sớm sau khi build.
-- **Tắt 26 plugin ít dùng (`disabled_plugins.txt`):**
-  - Tắt Mercurial, SVN, Perforce, NDK/C++, GitLab, Eclipse/NetBeans/VS keymaps, Mermaid, TextMate, Copyright, TestNG...
-  - **Vẫn giữ nguyên:** Kotlin, Jetpack Compose, Flutter, Dart, Git, GitHub, Firebase Services, Logcat, Layout Inspector, Emulator.
-- **Chiếu màn hình điện thoại ổn định (`Running Devices`):**
-  - Dùng codec mặc định `VP8` (có FFmpeg dự phòng, tránh lỗi `OsVideoDecoder failed to decode avc stream` khi đóng/mở hoặc đổi kích thước tab `Running Devices`).
-  - Tự kích hoạt mirror khi cắm máy / bấm Run app (`device.mirroring.xml`).
-  - Tuỳ chọn tắt **Windows USB Selective Suspend** để cổng USB không tự ngắt khi đang cắm điện thoại.
-- **Tuỳ chọn cài thêm Antigravity Theme Studio v5.1.0:**
-  - Bộ 4 theme tối (`Furina`, `Gemini-chan`, `WLOP Cosmic`, `Midnight Obsidian`), hỗ trợ video nền GPU Direct3D 11 (tự dừng khi chuyển cửa sổ = 0% CPU nền), gắn chạy trên iGPU tiết kiệm pin và ẩn thanh `Sticky Lines`.
+- **Tự điều chỉnh theo cấu hình phần cứng:** Tự động phát hiện dung lượng RAM và số luồng CPU để áp dụng thông số JVM (`studio64.exe.vmoptions`) và Gradle (`~/.gradle/gradle.properties`) phù hợp, tương thích JDK 17 / 21 / 25.
+- **Giảm lag & tiết kiệm RAM:** Bật G1GC thu hồi bộ nhớ định kỳ, `StringDeduplication`, `UseCodeCacheFlushing`, tinh chỉnh luồng Indexer/Scanner và tắt 26 plugin ít dùng *(giữ nguyên Kotlin, Jetpack Compose, Flutter, Dart, Firebase, Git, GitHub, Logcat, Layout Inspector, Emulator)*.
+- **Tăng tốc Gradle toàn cục:** Bật `parallel`, `build cache`, `VFS watch` và giảm thời gian chờ giải phóng Gradle Daemon xuống 2 phút.
+- **Chiếu màn hình thiết bị ổn định (`Running Devices`):** Sử dụng codec mặc định VP8 ổn định khi đóng/mở hoặc đổi kích thước cửa sổ, tự kích hoạt mirroring khi kết nối thiết bị và hỗ trợ tắt **Windows USB Selective Suspend** để hạn chế rớt kết nối ADB.
+- **Giao diện Antigravity Theme Studio v5.1.0 *(Tùy chọn)*:** 4 theme tối (`Furina`, `Gemini-chan`, `WLOP Cosmic`, `Midnight Obsidian`), hỗ trợ video nền Direct3D 11 chạy trên GPU tiết kiệm điện và tự tạm dừng khi không focus.
+- **An toàn & dễ hoàn nguyên:** Tự động sao lưu cấu hình gốc trước khi áp dụng và hỗ trợ gỡ cài đặt về nguyên trạng.
 
 ---
 
-## 2. Cách cài đặt (cho người tải về)
+## Cấu hình tự động theo dung lượng RAM
 
-1. Cài đặt **Android Studio bản chính thức** từ Google và **mở lên ít nhất 1 lần** rồi **đóng hẳn** Android Studio.
-2. **Giải nén** file `AndroidStudio-Optimized-Pack.zip` (không chạy trực tiếp bên trong cửa sổ file nén `.zip`).
-3. Nhấp đúp **`INSTALL.bat`**.
-   - Nếu Windows hiện bảng xanh *"Windows protected your PC"*, bấm **More info** -> **Run anyway** (do script cộng đồng chưa mua chữ ký số).
-4. Trong cửa sổ cài đặt:
-   - Script tự sao lưu cấu hình cũ trước khi áp dụng.
-   - Bấm `Enter` (hoặc `Y`) nếu muốn cài thêm **Antigravity Theme Studio v5.1.0** và tắt **USB Selective Suspend**; bấm `n` nếu muốn bỏ qua.
-5. Mở lại Android Studio và sử dụng.
-   - Nếu cài Theme: vào **Tools -> Antigravity Theme Studio...** (hoặc bấm góc dưới bên phải) để chọn video nền / theme yêu thích.
+| Dung lượng RAM máy | Studio Heap (`-Xmx`) | Direct Memory | Gradle / Kotlin Heap | Gradle Workers |
+|---|---|---|---|---|
+| **≤ 10 GB** *(máy 8 GB)* | `1152m` | `448m` | `768m` / `512m` | `2` |
+| **12 – 18 GB** *(máy 16 GB)* | `1536m` | `512m` | `1280m` / `768m` | `2 – 4` |
+| **> 18 GB** *(24 GB trở lên)* | `2048m` | `512m` | `1792m` / `1024m` | `2 – 6` |
 
 ---
 
-## 3. Cách gỡ cài đặt (khôi phục nguyên trạng 100%)
+## Yêu cầu & Hướng dẫn cài đặt
 
-1. Đóng Android Studio hoàn toàn.
-2. Nhấp đúp **`UNINSTALL.bat`**.
-3. Script sẽ tự động khôi phục lại toàn bộ file cấu hình gốc từ thư mục `.optimized_pack_backup`, gỡ plugin theme và trả lại trạng thái `USB Selective Suspend` trước đó.
+**Yêu cầu:**
+- Windows 10 / 11 (64-bit)
+- Đã cài đặt Android Studio chính thức và mở lên ít nhất 1 lần trước đó
+
+**Các bước cài đặt:**
+1. Tải và **giải nén** toàn bộ gói về máy.
+2. **Đóng hoàn toàn** Android Studio.
+3. Nhấp đúp chạy **`INSTALL.bat`**.
+   - *Nếu Windows SmartScreen hiện cảnh báo tệp lạ, chọn **More info** -> **Run anyway**.*
+4. Chọn `Y` hoặc `n` theo nhu cầu khi được hỏi về **Antigravity Theme Studio** và tắt **USB Selective Suspend**, sau đó mở lại Android Studio.
 
 ---
 
-## 4. Mẹo dùng mượt hơn nữa
+## Gỡ cài đặt (Khôi phục mặc định)
 
-- **Cho từng project riêng lẻ:** Nếu project dùng Android Gradle Plugin (AGP 8.2+) mới, bạn có thể thêm 2 dòng sau vào file `gradle.properties` của *từng project* để Sync nhanh hơn nữa (không bật toàn cục để tránh xung đột project cũ):
-  ```properties
-  org.gradle.configuration-cache=true
-  org.gradle.configureondemand=true
-  ```
-- **Khi chiếu màn hình điện thoại thật (`Samsung` / Android):** Vào **Developer options** trên điện thoại và bật **Stay awake** (*Luôn bật màn hình khi sạc*) để máy không tự khóa màn hình khi đang test app.
+1. Đóng hoàn toàn Android Studio.
+2. Nhấp đúp chạy **`UNINSTALL.bat`** để khôi phục lại toàn bộ cấu hình cũ, gỡ plugin giao diện (nếu đã cài) và trả lại thiết lập USB trước đó.
+
+---
+
+## Cấu trúc thư mục
+
+```text
+AndroidStudio-Optimized-Pack/
+├── INSTALL.bat                    # Trình cài đặt nhanh trên Windows
+├── UNINSTALL.bat                  # Khôi phục cấu hình gốc
+├── configs/
+│   ├── studio64.exe.vmoptions     # Mẫu tối ưu JVM cho Android Studio
+│   ├── gradle.properties          # Mẫu cấu hình Gradle toàn cục
+│   ├── disabled_plugins.txt       # Danh sách 26 plugin ít dùng được tắt
+│   └── device.mirroring.xml       # Bật tự động Running Devices mirroring
+├── scripts/
+│   ├── install.ps1                # Script cài đặt, tự nhận diện RAM/CPU & sao lưu
+│   └── uninstall.ps1              # Script hoàn nguyên từ bản sao lưu
+└── theme/
+    └── antigravity-custom-theme-v5.1.0.zip
+```
+
+## Mẹo sử dụng
+
+- Đối với các project sử dụng Android Gradle Plugin mới (AGP 8.2+), có thể bật thêm `org.gradle.configuration-cache=true` trong file `gradle.properties` của riêng project đó để tăng tốc Gradle Sync.
+- Khi debug bằng điện thoại thật qua USB, nên bật **Stay awake** trong *Developer options* trên điện thoại để tránh màn hình tự khóa khi đang chiếu.
